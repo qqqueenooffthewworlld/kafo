@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101c2b">
+  <title>كفو | مغامرة سعودية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">ك</span><div><strong>كفو</strong><small>مغامرة من قلب السعودية</small></div></div>
+      <div class="top-actions"><span id="progressLabel">التقدم: 0 / 10</span><button id="soundBtn" class="icon-btn" aria-label="الصوت">♫</button></div>
+    </header>
+
+    <section id="home" class="screen home-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">مستعد للتحدي؟</p>
+        <h1>هذي أرضنا،<br><em>وهذي مغامرتنا.</em></h1>
+        <p class="intro">اختر بطلك، واجمع العملات، وتجاوز العقبات في رحلة بين عوالم المملكة.</p>
+        <div class="character-picker">
+          <button class="character-card selected" data-character="rashed">
+            <canvas class="portrait" id="rashedPortrait" width="100" height="120"></canvas>
+            <span><b>راشد</b><small>سريع ومتوازن</small></span>
+          </button>
+          <button class="character-card" data-character="noura">
+            <canvas class="portrait" id="nouraPortrait" width="100" height="120"></canvas>
+            <span><b>نورة</b><small>قفزة أخف وتحكم أدق</small></span>
+          </button>
+        </div>
+        <button id="startBtn" class="primary-btn">ابدأ المغامرة <span>←</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="dune dune-back"></div><div class="dune dune-front"></div>
+        <div class="hero-platform"></div><canvas id="heroCharacter" width="220" height="260"></canvas>
+        <div class="floating-coin">★</div>
+      </div>
+    </section>
+
+    <section id="levels" class="screen levels-screen hidden">
+      <div class="section-heading"><div><p class="eyebrow">اختر تحديك</p><h2>مراحل <span id="levelsCharacterName">راشد</span></h2></div><button id="backHome" class="ghost-btn">الرئيسية</button></div>
+      <div id="levelGrid" class="level-grid"></div>
+      <p class="hint">كل مرحلة تفتح بعد إنهاء اللي قبلها. اجمع العملات وحاول تحصل على ثلاث نجوم!</p>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <div class="game-head">
+        <button id="exitGame" class="ghost-btn">✕ خروج</button>
+        <div class="stage-info"><b id="stageName">النفود</b><small id="stageNumber">المرحلة 1</small></div>
+        <div class="hud"><span>◆ <b id="coinCount">0</b></span><span>♥ <b id="lifeCount">3</b></span></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="gameCanvas" width="960" height="540" aria-label="ساحة اللعب"></canvas>
+        <div id="gameOverlay" class="game-overlay hidden"><div class="result-card"><p class="eyebrow" id="resultEyebrow">أحسنت!</p><h2 id="resultTitle">كفو عليك!</h2><p id="resultText"></p><div id="resultStars" class="stars">★★★</div><button id="nextBtn" class="primary-btn">المرحلة التالية ←</button><button id="levelsBtn" class="ghost-btn">قائمة المراحل</button></div></div>
+      </div>
+      <div class="game-controls">
+        <div class="control-group"><button class="control-btn" data-control="left">◀</button><button class="control-btn" data-control="right">▶</button></div>
+        <button class="control-btn jump-btn" data-control="jump">اقفز</button>
+      </div>
+      <p class="keyboard-hint">التحكم: ← → أو A / D للحركة، ومسافة للقفز</p>
+    </section>
+
+    <footer><span>صُنعت بأيادٍ سعودية 🇸🇦</span><span>اللهم احفظ المملكة وأدم عليها الأمن والعز والرخاء.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
